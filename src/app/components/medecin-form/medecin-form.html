@@ -1,0 +1,100 @@
+<div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+  <div class="card-header bg-white border-0 pt-4 pb-2">
+    <h5 class="card-title d-flex align-items-center" [ngClass]="isEditMode ? 'text-success' : 'text-primary'">
+      <i class="bi me-2" [ngClass]="isEditMode ? 'bi-pencil-square' : 'bi-person-plus-fill'"></i> 
+      {{ isEditMode ? 'Modifier le Médecin' : 'Nouveau Médecin' }}
+    </h5>
+  </div>
+
+  <div class="card-body p-4">
+    <form [formGroup]="medecinForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-floating mb-3">
+        <input type="text" class="form-control" id="matricule" formControlName="matricule" placeholder="MED-001">
+        <label for="matricule"><i class="bi bi-hash me-1"></i> Matricule</label>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <div class="form-floating">
+            <input type="text" class="form-control" id="nom" formControlName="nom" placeholder="Nom">
+            <label for="nom">Nom</label>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="form-floating">
+            <input type="text" class="form-control" id="prenom" formControlName="prenom" placeholder="Prénom">
+            <label for="prenom">Prénom</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <div class="form-floating">
+            <select class="form-select" id="sexe" formControlName="sexe">
+              <option value="" disabled selected>Choisir...</option>
+              <option value="Masculin">Masculin</option>
+              <option value="Féminin">Féminin</option>
+            </select>
+            <label for="sexe">Sexe</label>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="form-floating">
+            <input type="text" class="form-control" id="spec" formControlName="specialite" placeholder="Ex: Cardiologie">
+            <label for="spec">Spécialité</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-floating mb-3">
+        <input type="email" class="form-control" id="email" formControlName="email" placeholder="name@example.com">
+        <label for="email"><i class="bi bi-envelope me-1"></i> Email</label>
+        @if (medecinForm.get('email')?.invalid && medecinForm.get('email')?.touched) {
+          <div class="text-danger small mt-1 ps-2">Adresse email invalide.</div>
+        }
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <div class="form-floating">
+            <input type="tel" class="form-control" id="tel" formControlName="telephone" placeholder="+221">
+            <label for="tel"><i class="bi bi-telephone me-1"></i> Téléphone</label>
+          </div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <div class="form-floating">
+            <input type="number" class="form-control" id="exp" formControlName="anneesExperience" placeholder="0">
+            <label for="exp">Expérience (ans)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-floating mb-4">
+        <select class="form-select" id="dispo" formControlName="disponibilite">
+          <option value="Disponible">Disponible</option>
+          <option value="Non disponible">Non disponible</option>
+        </select>
+        <label for="dispo">Statut de disponibilité</label>
+      </div>
+
+      @if (medecinForm.invalid && medecinForm.touched) {
+        <div class="alert alert-warning p-2 small mb-3 text-center">
+          Veuillez remplir tous les champs obligatoires correctement.
+        </div>
+      }
+
+      <div class="d-flex gap-2">
+        @if (isEditMode) {
+          <button type="button" class="btn btn-outline-secondary w-50" (click)="onCancel()">Annuler</button>
+        }
+        <button type="submit" class="btn w-100 py-2 shadow-sm" 
+                [ngClass]="isEditMode ? 'btn-success' : 'btn-primary'" 
+                [disabled]="medecinForm.invalid">
+          {{ isEditMode ? 'Mettre à jour' : 'Enregistrer le médecin' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
